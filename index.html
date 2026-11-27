@@ -1,21 +1,63 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f5f5f5">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f3f1ec">
 <title>電子明細 | WESA</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:#f5f5f5;color:#242424;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px}main{width:min(100%,380px);background:#fff;padding:32px 24px;text-align:center;border:1px solid #ddd}header{font:600 13px ui-monospace,monospace;letter-spacing:.15em;padding-bottom:20px;border-bottom:1px dashed #aaa}h1{font-size:21px;margin:30px 0 12px}p{font-size:14px;line-height:1.9;color:#666;margin:0}footer{margin-top:30px;border-top:1px dashed #aaa;padding-top:16px;font:11px ui-monospace,monospace;letter-spacing:.08em;color:#666}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:22px;background:#f3f1ec;color:#222;font-family:ui-monospace,"Noto Sans JP",system-ui,sans-serif}main{width:min(100%,420px);background:#fff;padding:26px 22px 22px;box-shadow:0 4px 18px #00000012;position:relative}main:after{content:"";position:absolute;top:100%;left:0;width:100%;height:8px;background:linear-gradient(135deg,#fff 25%,transparent 25%) 0 0/16px 16px,linear-gradient(225deg,#fff 25%,transparent 25%) 0 0/16px 16px}header{text-align:center;border-bottom:1px dashed #999;padding:0 0 18px;letter-spacing:.1em;font-size:12px}header strong{display:block;font-size:22px;letter-spacing:.08em;margin-bottom:4px}h1{font-size:23px;line-height:1.5;margin:23px 0 12px}p{font-size:14px;line-height:1.9;margin:8px 0}#intro,#finish{text-align:center}.muted{color:#666;font-size:12px}button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}button.action{display:block;width:100%;background:#222;color:#fff;border:1px solid #222;border-radius:2px;padding:14px;margin-top:20px;font-weight:700}button:disabled{opacity:.4;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #b68b00;outline-offset:3px}.meta{display:flex;justify-content:space-between;font-size:11px;color:#666;margin:20px 0 10px}.progress{height:4px;background:#eee}.progress div{height:100%;background:#222;transition:width .2s}fieldset{border:0;padding:0;margin:16px 0;min-width:0}legend{font-size:19px;font-weight:bold;line-height:1.6;padding:0;margin:6px 0 12px}label.option{display:flex;gap:10px;align-items:center;border:1px solid #ccc;padding:13px 12px;margin:8px 0;min-height:48px;cursor:pointer;font-size:15px;line-height:1.5}label.option:has(input:checked){background:#fff7d6;border-color:#333}input{accent-color:#222;width:18px;height:18px;flex:none;margin:0}#feedback{min-height:24px;color:#a12b25;font-size:13px;line-height:1.6}.pass{border:1px dashed #555;padding:20px 8px;margin:20px 0}.pass small{font-size:11px;letter-spacing:.15em;color:#666}.pass strong{display:block;font-size:36px;letter-spacing:.16em;margin-top:10px}footer{text-align:center;border-top:1px dashed #999;margin-top:24px;padding-top:16px;font-size:10px;color:#777;letter-spacing:.08em}.barcode{height:28px;width:70%;margin:13px auto 5px;background:repeating-linear-gradient(90deg,#222 0 2px,transparent 2px 4px,#222 4px 5px,transparent 5px 8px,#222 8px 12px,transparent 12px 14px,#222 14px 15px,transparent 15px 19px)}[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
-<header>WESA RECEIPT<br>電子明細</header>
-<h1>メンテナンス中</h1>
-<p>現在、サービスを一時停止しております。<br>ご不便をおかけいたします。</p>
-<footer>WESA / RECEIPT SERVICE</footer>
+<header><strong>WESA RECEIPT</strong>電子明細サービス</header>
+<section id="intro">
+<h1>おや、気づいちゃいました？</h1>
+<p>せっかくここまで来たあなたに、<br>会計からちょっとした挑戦状です。</p>
+<p>自己紹介をよく読んで、<br>全8問に正解してください。</p>
+<p class="muted">※このページの存在は他言無用。</p>
+<button id="start" class="action">取引を開始する</button>
+</section>
+<section id="quiz" hidden>
+<div class="meta"><span>本人確認テスト</span><span id="count"></span></div>
+<div class="progress" role="progressbar" aria-label="正解済みの問題数" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><div id="bar"></div></div>
+<form id="form"><fieldset id="choices"><legend id="question"></legend><div id="options"></div></fieldset><p id="feedback" role="status" aria-live="polite"></p><button id="submit" class="action" type="submit" disabled>回答する</button></form>
+</section>
+<section id="finish" hidden>
+<h1 tabindex="-1" id="finishedTitle">取引完了</h1>
+<p>全8問正解おめでとうございます。</p>
+<div class="pass"><small>SECRET PASSCODE</small><strong id="passcode"></strong></div>
+<p>よる本人にこの合言葉をこっそり伝えると、いいことがあるかもしれません。</p>
+<p class="muted">※他の部員には内緒にしてください。</p>
+<button id="end" class="action">取引終了</button>
+</section>
+<footer>76th TREASURER / CONFIDENTIAL<div class="barcode" aria-hidden="true"></div>0000 0076 2026 0001</footer>
 </main>
+<script>
+const questions=[
+{q:"「よる」というあだ名の由来は？",a:["夜型だから","YOASOBIが好きだから","夜景が好きだから","夜に生まれたから"],c:[1]},
+{q:"よるが所属する学科は？",a:["情報理工学科","表現工学科","情報通信学科","数学科"],c:[2]},
+{q:"よるの誕生日は？",a:["1月7日","7月1日","1月17日","7月7日"],c:[0]},
+{q:"よるの出身地は？",a:["神奈川","埼玉","千葉","東京"],c:[3]},
+{q:"よるのMBTIは？",a:["ENTP","ENFP","INFP","ESFP"],c:[1]},
+{q:"よるが最近始めたバイトは？",a:["カフェ","イタリア料理屋","南インド料理屋","ラーメン屋"],c:[2]},
+{q:"よるの趣味を3つすべて選んでください。",a:["音楽を聴くこと","映画鑑賞","マジック","F1","写真撮影","サッカー"],c:[0,2,3]},
+{q:"よるの本名の正しい漢字表記は？",a:["山下翔真","山下将慎","山下翔眞","山下翔慎"],c:[3]}
+];
+const $=id=>document.getElementById(id);let index=0;
+function show(id){["intro","quiz","finish"].forEach(k=>$(k).hidden=k!==id)}
+function progress(n){$("bar").style.width=(n/questions.length*100)+"%";document.querySelector(".progress").setAttribute("aria-valuenow",n)}
+function render(){
+const item=questions[index];$("count").textContent=(index+1)+" / "+questions.length;progress(index);
+$("question").textContent=item.q;$("options").replaceChildren();$("feedback").textContent="";$("submit").disabled=true;
+item.a.forEach((answer,i)=>{const label=document.createElement("label");label.className="option";const input=document.createElement("input");input.type=item.c.length>1?"checkbox":"radio";input.name="answer";input.value=i;const span=document.createElement("span");span.textContent=answer;label.append(input,span);$("options").append(label);});
+}
+$("start").addEventListener("click",()=>{index=0;show("quiz");render()});
+$("options").addEventListener("change",()=>{const selected=document.querySelectorAll("#options input:checked");$("submit").disabled=selected.length!==questions[index].c.length;$("feedback").textContent=""});
+$("form").addEventListener("submit",event=>{event.preventDefault();const selected=[...document.querySelectorAll("#options input:checked")].map(x=>Number(x.value));const correct=questions[index].c;if(selected.length!==correct.length||!correct.every(x=>selected.includes(x))){$("feedback").textContent="認証失敗。自己紹介をもう一度確認してみてください。";return}index++;if(index===questions.length){progress(index);$("passcode").textContent="バナナ";show("finish");$("finishedTitle").focus()}else{render()}});
+$("end").addEventListener("click",()=>{$("passcode").textContent="";index=0;show("intro");$("start").focus()});
+</script>
 </body>
 </html>
